@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Descubre Tezoyuca</title>
+<link rel="stylesheet" href="portal.css">
+
+<style>
+    /* Scroll suave */
+    html { scroll-behavior: smooth; font-family: Arial, sans-serif; }
+
+    body { margin:0; background:#fff5f7; color:#7a4a52; }
+
+    /* Hero */
+    header.header {
+        background: url('img6.jpg') center/cover no-repeat;
+        height: 80vh;
+        display:flex;
+        flex-direction: column;
+        justify-content:center;
+        align-items:center;
+        text-align:center;
+        color:white;
+        position:relative;
+    }
+
+    header.header::after {
+        content:"";
+        position:absolute;
+        top:0; left:0;
+        width:100%; height:100%;
+        background: rgba(255,192,203,0.4); /* overlay rosa */
+    }
+
+    header.header h1, header.header p {
+        position:relative;
+        z-index:2;
+    }
+
+    header nav {
+        position: relative;
+        z-index:2;
+        margin-top:20px;
+    }
+
+    header nav a {
+        margin:0 10px;
+        text-decoration:none;
+        color:white;
+        font-weight:bold;
+        padding:10px 15px;
+        border-radius:5px;
+        background: rgba(255,192,203,0.5);
+        transition: background 0.3s, transform 0.3s;
+    }
+
+    header nav a:hover {
+        background: rgba(255,182,193,0.9);
+        transform: scale(1.05);
+    }
+
+    section { padding:60px 20px; text-align:center; }
+
+    section h2 { font-size:2rem; margin-bottom:20px; }
+
+    section p { font-size:1.1rem; max-width:700px; margin:auto 0 40px; }
+
+    /* Cards estilo Visit México */
+    .cards-container {
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:30px;
+    }
+
+    .card {
+        position:relative;
+        width:300px;
+        height:200px;
+        overflow:hidden;
+        border-radius:15px;
+        cursor:pointer;
+        transition: transform 0.5s, box-shadow 0.5s;
+    }
+
+    .card img {
+        width:100%;
+        height:100%;
+        object-fit:cover;
+        transition: transform 0.5s;
+    }
+
+    .card:hover img { transform: scale(1.1); }
+
+    .card h3 {
+        position:absolute;
+        bottom:10px;
+        left:10px;
+        color:white;
+        font-size:1.5rem;
+        text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+    }
+
+    button {
+        background:#ffc0cb;
+        border:none;
+        padding:10px 15px;
+        border-radius:5px;
+        cursor:pointer;
+        font-weight:bold;
+        transition: transform 0.3s, background 0.3s;
+    }
+
+    button:hover { transform: scale(1.05); background:#ffb6c1; }
+
+    table {
+        width:90%;
+        max-width:900px;
+        margin:20px auto;
+        border-collapse:collapse;
+        background:white;
+        border-radius:10px;
+        overflow:hidden;
+    }
+
+    table th, table td {
+        padding:10px;
+        border-bottom:1px solid #f5e6e8;
+    }
+
+    table tr:hover { background:#fce4ec; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="header">
+    <h1>Descubre Tezoyuca</h1>
+    <p>Tradición, sabor y experiencias que enamoran</p>
+    <nav>
+        <a href="#tableHospedaje">Hospedaje</a>
+        <a href="#tableComida">Gastronomía</a>
+        <a href="#tableTours">Tours</a>
+        <a href="#tablePuntos">Lugares</a>
+    </nav>
+</header>
+
+<!-- INTRO Y CARDS -->
+<section>
+    <h2>✨ Vive Tezoyuca ✨</h2>
+    <p>Explora un destino lleno de historia, cultura y hospitalidad. Da clic en cada experiencia para conocer más.</p>
+
+    <div class="cards-container">
+        <a href="#tableHospedaje" class="card card-hospedaje"><img src="img6.jpg" alt="Hospedaje"><h3> Hospedaje</h3></a>
+        <a href="#tableComida" class="card card-comida"><img src="img2.jpeg" alt="Comida"><h3> Gastronomía</h3></a>
+        <a href="#tableTours" class="card card-tours"><img src="img3.jpg" alt="Tours"><h3> Tours</h3></a>
+        <a href="#tablePuntos" class="card card-puntos"><img src="img4.jpg" alt="Lugares"><h3> Lugares</h3></a>
+    </div>
+</section>
+
+<!-- TABLAS HOSPEDAJE, COMIDA, TOURS, PUNTOS (no se modifican) -->
+<section>
+    <h2> Hospedaje en Tezoyuca</h2>
+    <p>Encuentra el lugar ideal para descansar y disfrutar tu estancia.</p>
+    <button onclick="addRow('tableHospedaje')">➕ Agregar Hospedaje</button>
+    <table id="tableHospedaje" class="table-hospedaje"><thead><tr><th>Nombre</th><th>Dirección</th><th>Teléfono</th><th>Acciones</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section>
+    <h2> Sabores de Tezoyuca</h2>
+    <p>Disfruta de la cocina tradicional y los antojitos locales.</p>
+    <button onclick="addRow('tableComida')">➕ Agregar Restaurante</button>
+    <table id="tableComida" class="table-comida"><thead><tr><th>Restaurante</th><th>Especialidad</th><th>Dirección</th><th>Acciones</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section>
+    <h2> Tours y Experiencias</h2>
+    <p>Recorridos culturales, históricos y experiencias únicas.</p>
+    <button onclick="addRow('tableTours')">➕ Agregar Tour</button>
+    <table id="tableTours" class="table-tours"><thead><tr><th>Tour</th><th>Duración</th><th>Precio</th><th>Acciones</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section>
+    <h2> Puntos Turísticos</h2>
+    <p>Lugares emblemáticos ideales para conocer y fotografiar.</p>
+    <button onclick="addRow('tablePuntos')">➕ Agregar Lugar</button>
+    <table id="tablePuntos" class="table-puntos"><thead><tr><th>Lugar</th><th>Descripción</th><th>Ubicación</th><th>Acciones</th></tr></thead><tbody></tbody></table>
+</section>
+
+ <div class="gallery-container">
+        <a href="cap1.jpg.png" class="gallery-item">
+            <img src="cap1.jpg.png" alt="Paisaje 1">
+        </a>
+
+        <a href="cap2.jpg.png" class="gallery-item">
+            <img src="cap2.jpg.png" alt="Paisaje 2">
+        </a>
+
+        <a href="cap3.jpg.png" class="gallery-item">
+            <img src="cap3.jpg.png" alt="Paisaje 3">
+        </a>
+    </div>
+
+    <div id="cap1" class="lightbox">
+        <a href="#" class="close">&times;</a>
+        <img src="https://picsum.photos/id/1018/1200/800" alt="Grande 1">
+    </div>
+
+    <div id="cap2" class="lightbox">
+        <a href="#" class="close">&times;</a>
+        <img src="https://picsum.photos/id/1015/1200/800" alt="Grande 2">
+    </div>
+
+    <div id="cap3" class="lightbox">
+        <a href="#" class="close">&times;</a>
+        <img src="https://picsum.photos/id/1019/1200/800" alt="Grande 3">
+    </div>
+
+
+ <a href="https://www.canva.com/design/DAG2lCEek7k/WjspArslB_GqmKYWCvnxCw/edit?utm_content=DAG2lCEek7k&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="boton-bonito">
+        ¡Click Aquí!
+    </a>
+
+
+<footer style="text-align:center; padding:20px; background:#F7DDE2;">
+    <p> Turismo Tezoyuca</p>
+    <p>DULCE GUADALUPE DELGADO JIMENEZ Y ABI MEDINA CORONA</p>
+</footer>
+
+<script>
+function addRow(tableId) {
+    let table = document.getElementById(tableId).getElementsByTagName('tbody')[0];
+    let row = table.insertRow();
+    for (let i = 0; i < table.parentElement.querySelectorAll('th').length - 1; i++) {
+        let cell = row.insertCell(i);
+        let input = prompt("Ingresa el valor:");
+        cell.innerText = input ? input : "";
+    }
+    let actions = row.insertCell();
+    actions.innerHTML = `<button onclick="editRow(this)">Editar</button> <button onclick="deleteRow(this)">Borrar</button>`;
+}
+function editRow(btn) {
+    let row = btn.parentElement.parentElement;
+    for (let i = 0; i < row.cells.length - 1; i++) {
+        let newText = prompt("Editar:", row.cells[i].innerText);
+        if (newText !== null) row.cells[i].innerText = newText;
+    }
+}
+function deleteRow(btn) {
+    if (confirm("¿Deseas borrar este registro?")) btn.parentElement.parentElement.remove();
+}
+</script>
+
+</body>
+</html>
